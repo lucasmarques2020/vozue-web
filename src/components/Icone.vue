@@ -20,6 +20,7 @@ defineProps({ nome: { type: String, required: true } })
     <template v-else-if="nome === 'live'"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6v2h3v2H7v-2h3v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 3v6l5-3z" /></template>
     <template v-else-if="nome === 'gravar'"><circle cx="12" cy="12" r="5" /><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16z" /></template>
     <template v-else-if="nome === 'pincel'"><path d="M20.7 3.3a1 1 0 0 1 0 1.4l-8.5 8.5-2.4-2.4 8.5-8.5a1 1 0 0 1 1.4 0zM8.6 12a3 3 0 0 1 3.4 3.4C11.6 18.4 8.4 21 3 21c1.6-1.6 1.6-3.2 1.6-4.4C4.6 14 6.4 12 8.6 12z" /></template>
+    <template v-else-if="nome === 'grade'"><rect x="3" y="3" width="8" height="8" rx="2.2" /><rect x="13" y="3" width="8" height="8" rx="2.2" /><rect x="3" y="13" width="8" height="8" rx="2.2" /><rect x="13" y="13" width="8" height="8" rx="4" /></template>
     <template v-else-if="nome === 'raio'"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></template>
     <template v-else-if="nome === 'escudo'"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5zm-1.2 13.6L7.4 12.2l1.4-1.4 2 2 4.4-4.4 1.4 1.4z" /></template>
     <template v-else-if="nome === 'copiar'"><path d="M8 3h10a2 2 0 0 1 2 2v12h-2V5H8zM5 7h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h9V9z" /></template>
