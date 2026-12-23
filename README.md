@@ -12,7 +12,7 @@ Site de apresentação e download do **Vozuê**, um modificador de voz em tempo 
 
 | Sistema | Arquivo | Tamanho | Status |
 |---|---|---|---|
-| **Windows** 10 e 11 (64 bits) | [Instalador `.exe`](https://drive.usercontent.google.com/download?id=16Llz7KtDfI15N9mBRi_s1XohSt2vDrlt&export=download&confirm=t) | 4,3 MB | Beta |
+| **Windows** 10 e 11 (64 bits) | [Instalador `.exe`](https://drive.usercontent.google.com/download?id=16Llz7KtDfI15N9mBRi_s1XohSt2vDrlt&export=download&confirm=t) | 4,4 MB | Beta |
 | | [Portátil `.exe`, sem instalar](https://drive.usercontent.google.com/download?id=177gWBi3DoQqoTtmy0pxBO5ZD_eh7a9Ue&export=download&confirm=t) | 8,1 MB | Beta |
 | **Linux** x86_64 | [AppImage, qualquer distribuição](https://drive.usercontent.google.com/download?id=1AVBfvd2a1_Ef0HAanL9kmxxXPNy-Pbqe&export=download&confirm=t) | 149 MB | Disponível |
 | | [Pacote `.deb` (Ubuntu, Debian e Mint)](https://drive.usercontent.google.com/download?id=1VegTj7F6IoGVtwdrL5OsgRQPRulr5kFh&export=download&confirm=t) | 3,6 MB | Disponível |
@@ -49,11 +49,11 @@ Pastas no Drive: [Windows](https://drive.google.com/drive/folders/1Fo9N8GUmfu4pR
 ### Verificar os arquivos (SHA-256)
 
 ```
-29e52c141385c2ebae9d94563a6ec35ce1d45ef884e7e2a519b610f8514068ac  Vozue-windows-x64-setup.exe
-656b798199d3d791476ee8d2f8b77973a1f903d850c6dd66a895fe83f494b3a6  Vozue-windows-x64.exe
-48a34fed2bd6f90d39906e9c624f2970a5a4e82f4ae29ca4c1fbec7901825953  Vozue-linux-x86_64.AppImage
-80e57c5877cd7ca458213a94164a735ebe6c097ec022c42ab325ba11ce3d8c2c  Vozue-linux-amd64.deb
-1257f10ee6960511107b695ea70d8653c91f947105482729b38bce3c62346352  Vozue-android.apk
+dc28275c6b64b9f3d7406a27d16f52d034521091b7ee1d1749525bcbd1b6b42b  Vozue-windows-x64-setup.exe
+530bc2990eb8d541a94b38d7a07ac48a50d431e445dc2551416ae2a14952123e  Vozue-windows-x64.exe
+ca5ca8946a5c93b63e98b70f909e0fd481859baee71ad854878b2d06fbce2e50  Vozue-linux-x86_64.AppImage
+45dbbb7f09b9ee7056c11a6d5739105129b911bc0ac1aa4312542b35ccbd9c6d  Vozue-linux-amd64.deb
+dc9f3733765d2e952dcaeef1c143c7e37aeefa7596135e4e8f433940acc8d8f9  Vozue-android.apk
 ```
 
 ## Para quem desenvolve
@@ -75,11 +75,32 @@ npm run preview   # serve o dist/ localmente
 | `src/config/builds-info.json` | Tamanho e SHA-256 de cada executável. É gerado automaticamente a partir da pasta `../../builds/` sempre que o site roda ou compila na máquina que tem os executáveis. É essa cópia que o Netlify usa. |
 | `src/config/personas.js` | Personas fictícias (nomes, cores e textos alternativos). |
 | `src/config/loja.js` | Itens de **exemplo** da loja (prévia, sem back-end). |
-| `src/composables/` | Áudio da demo (`audio.js`), tema (`tema.js`), detecção do sistema, rolagem e janelas. |
+| `src/composables/` | Áudio da demo (`audio.js`), tema (`tema.js`), época atual (`epoca.js`), detecção do sistema, rolagem e janelas. |
+| `src/epocas/epocas.js` | Calendário e enfeites dos temas de época (cópia do arquivo do app). |
 | `public/audio/` | Amostras das vozes: `original/<id>.mp3` (entrada) e `<id>.mp3` (com o efeito do motor do Vozuê). |
 | `public/cenas/`, `public/personas/` | Fotos em WebP (640, 960 e 1440 px) e recortes das personas. |
 | `public/marca/` | Logo do app (SVG e PNG, para fundo escuro e claro) e ícone. |
 | `docs/` | Auditoria do site, comparações antes e depois e propostas de mascote. |
+
+### Temas de época
+O site e o app mudam sozinhos de visual nas datas abaixo. A época é uma **camada por cima do tema**: troca as cores de destaque, liga os enfeites (num `<canvas>` transparente que não recebe cliques), põe uma faixa enfeitada embaixo da barra do topo, um selo no início da página e um acessório no Zuê.
+
+| Época | Quando | Cores | Enfeite | Zuê usa |
+|---|---|---|---|---|
+| 🎄 Natal | 1/12 a 29/12 | vermelho e verde | neve e pisca-pisca no topo | gorro |
+| 🎆 Ano Novo | 30/12 a 5/1 | dourado e azul | fogos e pisca-pisca no topo | chapéu de festa |
+| ☀️ Verão | 6/1 até a véspera do Carnaval, e depois do Carnaval até a véspera da Páscoa | laranja e azul-mar | bolhas | óculos de sol |
+| 🎭 Carnaval | sexta antes do Carnaval até a Quarta-feira de Cinzas | magenta e amarelo | confete | máscara com penas |
+| 🐣 Páscoa | Domingo de Ramos até a segunda depois da Páscoa | lilás e âmbar | ovinhos coloridos | orelhas de coelho |
+| 🪁 Férias de julho | 1/7 a 31/7 | azul-céu e rosa | pipas | boné |
+| 🎃 Halloween | 24/10 a 31/10 | abóbora e roxo | morcegos | chapéu de bruxa |
+
+Nos outros dias (da Páscoa até junho, agosto a 23/10 e novembro) não há época. Carnaval e Páscoa mudam de data todo ano e são calculados a partir do domingo de Páscoa.
+
+- **Calendário e enfeites:** `src/epocas/epocas.js`. É o **mesmo arquivo** do app (`vozue/ui/epocas.js`); mudou um, copie para o outro. Os testes ficam no app: `node ferramentas/testar-epocas.js`.
+- **Cores:** em época, as cores dela viram o padrão do site e aparecem como primeira opção em "Personalização". Se a pessoa escolher outra cor, a escolha dela vence e os enfeites continuam.
+- **Desligar enfeites:** botão no selo do início e no rodapé (fica salvo no navegador). Com "reduzir movimento" ligado no sistema, os enfeites aparecem parados.
+- **Ver uma época fora da data:** abra o site com `?epoca=natal`, `ano-novo`, `verao`, `carnaval`, `pascoa`, `ferias` ou `halloween` (ou `?epoca=nao` para ver sem época).
 
 ### Nova versão do app
 1. Gere os executáveis no repositório `vozue` e copie para a pasta `builds/`, com os mesmos nomes.

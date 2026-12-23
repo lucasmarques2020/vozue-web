@@ -70,6 +70,11 @@ const links = [['#vozes', 'Vozes'], ['#em-acao', 'O app'], ['#soundboard', 'Soun
 
 <style scoped>
 .topo { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, backdrop-filter .3s, box-shadow .3s; }
+/* época: faixa enfeitada embaixo da barra (pisca-pisca no Natal/Ano Novo, listras nas outras) */
+:root[data-epoca] .topo::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: var(--faixa-epoca, none); opacity: .85; pointer-events: none; }
+:root[data-epoca="natal"] .topo::after, :root[data-epoca="ano-novo"] .topo::after { height: 8px; bottom: -6px; animation: pisca 2.4s steps(2, jump-none) infinite; }
+@keyframes pisca { 50% { opacity: .45 } }
+@media (prefers-reduced-motion: reduce) { :root[data-epoca] .topo::after { animation: none; } }
 .topo.rolou { background: rgba(15, 12, 31, .72); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 1px 0 var(--borda); }
 .barra { display: flex; align-items: center; gap: 2rem; height: 4.5rem; }
 .marca { display: flex; align-items: center; gap: .6rem; min-width: 0; text-decoration: none; font: 800 1.45rem var(--fonte-titulo); }

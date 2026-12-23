@@ -2,6 +2,7 @@
 // Primeira dobra: proposta do produto + download, e a foto da galera em chamada com uma barra de chamada
 // interativa (cada pessoa toca uma voz real do Vozuê).
 import Icone from './Icone.vue'
+import SeloEpoca from './SeloEpoca.vue'
 import { tocarVoz, pararVoz, tocando } from '../composables/audio.js'
 import { PERSONAS } from '../config/personas.js'
 import { rotuloDownload, iconeDownload } from '../config/produto.js'
@@ -23,6 +24,7 @@ const srcset = [640, 960, 1440].map((w) => `/cenas/grupo-${w}.webp ${w}w`).join(
     <div class="fundo" aria-hidden="true"><div class="bolha b1"></div><div class="bolha b2"></div></div>
     <div class="miolo">
       <div class="texto">
+        <SeloEpoca />
         <h1 id="titulo-hero">Mude sua voz.<br /><span class="destaque">Arranque risadas.</span></h1>
         <p class="sub">O Vozuê transforma sua voz <b>ao vivo</b>, enquanto você fala. Vire robô, gigante, vovô ou esquilo no Discord, nos jogos e nas lives, e solte o som certo na hora certa.</p>
         <div class="acoes">

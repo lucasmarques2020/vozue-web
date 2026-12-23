@@ -1,7 +1,9 @@
 import { reactive, watch } from 'vue'
+import { epoca, dadosEpoca, Epocas } from './epoca.js'
 
 // Cor de destaque escolhida na seção "Personalização": pinta o preview e o site inteiro.
-export const PRESETS = [
+// Em época (Natal, Carnaval…) as cores da época viram o padrão do site; quem escolher outra cor mantém a escolha.
+const FIXOS = [
   { id: 'coral', nome: 'Coral Pop', acento: '#ff5a3c', acento2: '#14b8a6' },
   { id: 'midnight', nome: 'Midnight', acento: '#6366f1', acento2: '#22d3ee' },
   { id: 'neon', nome: 'Cyber Neon', acento: '#d946ef', acento2: '#22d3ee' },
@@ -9,9 +11,13 @@ export const PRESETS = [
   { id: 'tropical', nome: 'Tropical', acento: '#22c55e', acento2: '#f59e0b' },
   { id: 'glass', nome: 'Glass Wave', acento: '#3b82f6', acento2: '#a855f7' },
 ]
+const E = dadosEpoca()
+export const PRESETS = E ? [{ id: 'epoca-' + epoca.id, nome: `${E.nome} (época)`, acento: E.cor, acento2: E.apoio, epoca: true }, ...FIXOS] : FIXOS
 
 const salvo = (() => { try { return JSON.parse(localStorage.getItem('vozue-site-tema')) } catch { return null } })()
-export const tema = reactive(salvo || { id: 'coral', acento: PRESETS[0].acento, acento2: PRESETS[0].acento2 })
+// uma cor de época salva só vale enquanto a época dura (ex.: escolheu "Natal" ao ver a prévia em julho)
+const valido = salvo && !(String(salvo.id).startsWith('epoca-') && salvo.id !== PRESETS[0].id) ? salvo : null
+export const tema = reactive(valido || { id: PRESETS[0].id, acento: PRESETS[0].acento, acento2: PRESETS[0].acento2 })
 
 function hexParaRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255] }
 // Contraste WCAG: texto sobre a cor de destaque precisa de 4,5:1 (AA). Cores claras levam texto escuro;
@@ -37,6 +43,8 @@ export function aplicarTema() {
   const b = corDeBotao(tema.acento)
   raiz.setProperty('--acento-botao', b.fundo)
   raiz.setProperty('--sobre-acento', b.texto)
+  // faixa enfeitada embaixo da barra do topo (pisca-pisca no Natal, listras no Carnaval…)
+  raiz.setProperty('--faixa-epoca', epoca.id ? Epocas.faixa(epoca.id) : 'none')
 }
 // volta ao tema padrão do site (Coral Pop) e apaga a escolha salva
 export function restaurarTema() { Object.assign(tema, { id: PRESETS[0].id, acento: PRESETS[0].acento, acento2: PRESETS[0].acento2 }); try { localStorage.removeItem('vozue-site-tema') } catch { /* sem armazenamento */ } }

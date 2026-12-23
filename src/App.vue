@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import PortaoZue from './components/PortaoZue.vue'
+import EnfeitesEpoca from './components/EnfeitesEpoca.vue'
 import BarraTopo from './components/BarraTopo.vue'
 import SecaoHero from './components/SecaoHero.vue'
 import SecaoVozes from './components/SecaoVozes.vue'
@@ -69,6 +70,7 @@ function entrar() {
 </script>
 
 <template>
+  <EnfeitesEpoca />
   <PortaoZue v-if="!humano" @entrar="entrar" />
   <template v-else>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>

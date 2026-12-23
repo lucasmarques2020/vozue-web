@@ -1,26 +1,26 @@
 {
   "Vozue-android.aab": {
-    "bytes": 13648336,
-    "sha256": "4f66265b57a0d9cd458ca1d980bb43f3d98f374a47c00e611c2dfc2aa0405ad9"
+    "bytes": 13674210,
+    "sha256": "86cdb48be40cdc67f2e68170c9986dbef4c83c741e7efdae10d621a20926c2e4"
   },
   "Vozue-android.apk": {
-    "bytes": 30289497,
-    "sha256": "1257f10ee6960511107b695ea70d8653c91f947105482729b38bce3c62346352"
+    "bytes": 30330457,
+    "sha256": "dc9f3733765d2e952dcaeef1c143c7e37aeefa7596135e4e8f433940acc8d8f9"
   },
   "Vozue-linux-amd64.deb": {
-    "bytes": 3740050,
-    "sha256": "80e57c5877cd7ca458213a94164a735ebe6c097ec022c42ab325ba11ce3d8c2c"
+    "bytes": 3747006,
+    "sha256": "45dbbb7f09b9ee7056c11a6d5739105129b911bc0ac1aa4312542b35ccbd9c6d"
   },
   "Vozue-linux-x86_64.AppImage": {
-    "bytes": 156359160,
-    "sha256": "48a34fed2bd6f90d39906e9c624f2970a5a4e82f4ae29ca4c1fbec7901825953"
+    "bytes": 156375544,
+    "sha256": "ca5ca8946a5c93b63e98b70f909e0fd481859baee71ad854878b2d06fbce2e50"
   },
   "Vozue-windows-x64-setup.exe": {
-    "bytes": 4559975,
-    "sha256": "29e52c141385c2ebae9d94563a6ec35ce1d45ef884e7e2a519b610f8514068ac"
+    "bytes": 4569164,
+    "sha256": "dc28275c6b64b9f3d7406a27d16f52d034521091b7ee1d1749525bcbd1b6b42b"
   },
   "Vozue-windows-x64.exe": {
-    "bytes": 8495616,
-    "sha256": "656b798199d3d791476ee8d2f8b77973a1f903d850c6dd66a895fe83f494b3a6"
+    "bytes": 8505856,
+    "sha256": "530bc2990eb8d541a94b38d7a07ac48a50d431e445dc2551416ae2a14952123e"
   }
 }

@@ -3,6 +3,10 @@
 // Segue as cores do tema (Personalização). Os olhos acompanham o mouse.
 // humor: neutro | feliz | pensando (no portão: esperando, liberado, segurando o botão)
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { epoca } from '../composables/epoca.js'
+// acessório da época: gorro (Natal), chapéu de festa (Ano Novo), óculos (Verão), máscara (Carnaval),
+// orelhas de coelho (Páscoa), boné (Férias) e chapéu de bruxa (Halloween)
+const ac = epoca.id
 const props = defineProps({ humor: { type: String, default: 'neutro' } })
 const raiz = ref(null)
 const olho = ref({ x: 0, y: 0 })
@@ -31,13 +35,42 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', mover))
     <rect class="barra b5" x="152" y="92" width="26" height="56" rx="13" fill="var(--acento-2)" opacity=".75" />
     <!-- o Zuê -->
     <g class="corpo">
+      <g v-if="ac === 'pascoa'" class="acessorio">
+        <ellipse cx="88" cy="6" rx="8" ry="24" fill="#fff" transform="rotate(-12 88 30)" /><ellipse cx="88" cy="8" rx="4" ry="16" fill="#f9a8d4" transform="rotate(-12 88 30)" />
+        <ellipse cx="112" cy="6" rx="8" ry="24" fill="#fff" transform="rotate(12 112 30)" /><ellipse cx="112" cy="8" rx="4" ry="16" fill="#f9a8d4" transform="rotate(12 112 30)" />
+      </g>
       <rect x="78" y="26" width="44" height="164" rx="22" :fill="`url(#zc${id})`" />
+      <g v-if="ac === 'carnaval'" class="acessorio">
+        <path d="M120 60 q16 -20 8 -38 q-5 18 -12 34z" fill="#facc15" /><path d="M118 60 q6 -16 -2 -30 q0 16 -4 28z" fill="#22d3ee" />
+        <path d="M75 62 Q100 53 125 62 Q127 81 112 81 Q104 81 100 73 Q96 81 88 81 Q73 81 75 62 Z" fill="#7e22ce" />
+      </g>
       <g class="olhos">
         <ellipse cx="91" cy="70" rx="7" ry="9" fill="#fff" /><ellipse cx="109" cy="70" rx="7" ry="9" fill="#fff" />
         <g :transform="`translate(${olho.x} ${olho.y})`">
           <circle cx="92" cy="71" r="4" fill="#1b1838" /><circle cx="110" cy="71" r="4" fill="#1b1838" />
           <circle cx="93.4" cy="69.4" r="1.3" fill="#fff" /><circle cx="111.4" cy="69.4" r="1.3" fill="#fff" />
         </g>
+      </g>
+      <g v-if="ac === 'verao'" class="acessorio">
+        <rect x="79" y="61" width="19" height="15" rx="6" fill="#111827" /><rect x="102" y="61" width="19" height="15" rx="6" fill="#111827" />
+        <path d="M97 66 h6" stroke="#111827" stroke-width="3" /><path d="M83 65 l6 0 M106 65 l6 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55" />
+      </g>
+      <g v-if="ac === 'natal'" class="acessorio">
+        <path d="M80 36 C82 10 110 -6 140 8 C128 12 122 22 120 36 Z" fill="#e11d48" />
+        <rect x="74" y="29" width="52" height="13" rx="6.5" fill="#fff" /><circle cx="141" cy="9" r="7" fill="#fff" />
+      </g>
+      <g v-if="ac === 'ano-novo'" class="acessorio">
+        <path d="M84 34 L100 -10 L116 34 Z" fill="#eab308" />
+        <circle cx="99" cy="6" r="2.6" fill="#38bdf8" /><circle cx="106" cy="18" r="2.6" fill="#f472b6" /><circle cx="93" cy="24" r="2.6" fill="#fff" />
+        <circle cx="100" cy="-12" r="5.5" fill="#f472b6" />
+      </g>
+      <g v-if="ac === 'ferias'" class="acessorio">
+        <path d="M79 34 Q79 11 100 11 Q121 11 121 34 Z" fill="#0ea5e9" /><path d="M112 31 Q134 29 142 36 Q130 41 112 38 Z" fill="#0369a1" />
+        <circle cx="100" cy="11" r="3.2" fill="#f43f5e" />
+      </g>
+      <g v-if="ac === 'halloween'" class="acessorio">
+        <ellipse cx="100" cy="32" rx="37" ry="7" fill="#2e1065" />
+        <path d="M82 32 C86 14 92 0 113 -14 C108 0 116 18 118 32 Z" fill="#3b0764" /><path d="M84 22 L117 22 L118 28 L83 28 Z" fill="#f97316" />
       </g>
       <circle cx="84" cy="85" r="4" fill="#fff" opacity=".35" /><circle cx="116" cy="85" r="4" fill="#fff" opacity=".35" />
       <!-- boca: muda com o humor -->

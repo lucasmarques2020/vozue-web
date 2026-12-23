@@ -1,6 +1,8 @@
 <script setup>
 import Logo from './Logo.vue'
 import { VERSAO } from '../config/produto.js'
+import { epoca, dadosEpoca, alternarEnfeites } from '../composables/epoca.js'
+const E = dadosEpoca()
 const ano = new Date().getFullYear()
 </script>
 
@@ -14,6 +16,7 @@ const ano = new Date().getFullYear()
     </div>
     <div class="container fraco base">
       <p>© {{ ano }} Vozuê. Todos os direitos reservados.</p>
+      <p v-if="E" class="epoca">{{ E.emoji }} Tema de {{ E.nome }} no ar. <button type="button" :aria-pressed="epoca.enfeites" @click="alternarEnfeites">{{ epoca.enfeites ? 'Esconder enfeites' : 'Mostrar enfeites' }}</button></p>
       <p>Versão {{ VERSAO }} · Feito com Rust e muita risada. As pessoas das imagens são personas fictícias criadas para ilustração.</p>
     </div>
   </footer>
@@ -28,4 +31,5 @@ nav a { color: var(--fraco); text-decoration: none; background: none; border: 0;
 nav a:hover { color: var(--texto); }
 .base { margin-top: 2rem; font-size: .85rem; display: grid; gap: .3rem; }
 .base p:first-child { color: var(--texto); font-weight: 600; }
+.epoca button { border: 0; background: none; padding: 0; cursor: pointer; color: var(--texto); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 </style>
