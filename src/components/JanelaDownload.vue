@@ -4,6 +4,7 @@ import { ref, watch, computed, onMounted, onBeforeUnmount } from 'vue'
 import { usarModal } from '../composables/modal.js'
 import Icone from './Icone.vue'
 import ListaArquivos from './ListaArquivos.vue'
+import { statusDe } from '../config/links.js'
 import DetalhesSistema from './DetalhesSistema.vue'
 import { SISTEMAS, VERSAO, STATUS } from '../config/produto.js'
 const props = defineProps({ aberta: Boolean, sistema: String })
@@ -33,7 +34,7 @@ function abaTeclado(e) {
         <p v-if="sistema === 'ios'" class="aviso-ios">O Vozuê ainda não tem versão para iPhone. Você pode baixar para outro aparelho abaixo.</p>
         <div class="abas" role="tablist" @keydown="abaTeclado">
           <button v-for="(s, id) in SISTEMAS" :key="id" role="tab" :aria-selected="aba === id" :tabindex="aba === id ? 0 : -1" @click="aba = id">
-            <Icone :nome="s.icone" />{{ s.nome }}<span v-if="id === sistema" class="seu">seu</span><span v-if="s.status !== 'pronto'" class="mini-status">{{ STATUS[s.status].rotulo }}</span>
+            <Icone :nome="s.icone" />{{ s.nome }}<span v-if="id === sistema" class="seu">seu</span><span v-if="statusDe(s) !== 'pronto'" class="mini-status">{{ STATUS[statusDe(s)].rotulo }}</span>
           </button>
         </div>
         <Transition name="troca" mode="out-in">
@@ -55,7 +56,7 @@ function abaTeclado(e) {
 .fechar { position: absolute; top: 1rem; right: 1rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); cursor: pointer; display: grid; place-items: center; }
 .fechar:hover { background: rgba(255, 255, 255, .16); }
 .aviso-ios { margin-top: .75rem; padding: .75rem 1rem; border-radius: 14px; background: rgba(var(--acento-rgb), .15); }
-.abas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin: 1.5rem 0 1rem; padding: .35rem; border-radius: 18px; background: rgba(255, 255, 255, .05); }
+.abas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: 1.5rem 0 1rem; padding: .35rem; border-radius: 18px; background: rgba(255, 255, 255, .05); }
 .abas button { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .45rem; min-height: 3rem; padding: .3rem; border: 0; border-radius: 14px; background: none; cursor: pointer; font-weight: 600; opacity: .7; transition: background .2s, opacity .2s; }
 .abas button:hover { opacity: 1; }
 .abas button[aria-selected="true"] { background: var(--acento-botao); color: var(--sobre-acento); opacity: 1; box-shadow: 0 6px 20px rgba(var(--acento-rgb), .35); }
@@ -72,5 +73,5 @@ function abaTeclado(e) {
 .janela-enter-from .janela, .janela-leave-to .janela { transform: translateY(30px) scale(.95); }
 .troca-enter-active, .troca-leave-active { transition: opacity .18s, transform .18s; }
 .troca-enter-from { opacity: 0; transform: translateX(12px); } .troca-leave-to { opacity: 0; transform: translateX(-12px); }
-@media (max-width: 560px) { .abas { grid-template-columns: repeat(2, 1fr); } .janela { padding: 1.5rem 1.1rem; } }
+@media (max-width: 560px) { .abas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .janela { padding: 1.5rem 1.1rem; } }
 </style>

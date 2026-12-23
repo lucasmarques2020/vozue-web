@@ -68,7 +68,7 @@ kbd { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.7r
 .circulo :deep(.foto-persona) { position: absolute; left: 50%; top: 8%; width: 92%; transform: translateX(-50%); }
 .balao-leo { position: absolute; right: -3.5rem; top: .8rem; padding: .3rem .65rem; border-radius: 99px; background: #fff; color: #1b1838; font-weight: 700; font-size: .78rem; box-shadow: 0 6px 16px rgba(0, 0, 0, .15); }
 .painel { display: grid; gap: .9rem; }
-.pads { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.pads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
 .pad { position: relative; display: grid; justify-items: center; align-content: center; gap: .2rem; min-height: 8.5rem; padding: 1rem .5rem; border: 2px solid transparent; border-radius: 22px; cursor: pointer; color: #1b1838;
   background: #fff; box-shadow: 0 6px 0 #e6ddd1, 0 14px 30px rgba(27, 24, 56, .08); transition: transform .12s, box-shadow .12s, background .2s, border-color .2s; overflow: hidden; }
 .pad:hover { transform: translateY(-2px); border-color: rgba(var(--acento-rgb), .35); }
@@ -90,7 +90,7 @@ kbd { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.7r
 .parar:disabled { opacity: .5; cursor: default; }
 .parar:not(:disabled):hover { border-color: var(--acento); }
 .parar:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
-@media (max-width: 880px) { .grade { grid-template-columns: 1fr; } .persona { display: none; } }
-@media (max-width: 420px) { .pads { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 880px) { .grade { grid-template-columns: minmax(0, 1fr); } .persona { display: none; } }
+@media (max-width: 420px) { .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .barra { animation: none; transform: none; } }
 </style>

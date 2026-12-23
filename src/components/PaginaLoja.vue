@@ -119,7 +119,7 @@ function obter(i) { aviso.value = `A loja ainda está em construção. Em breve 
 .busca input { width: min(34rem, 90vw); height: 3.4rem; padding: 0 1.4rem; border-radius: 99px; border: 1px solid var(--borda); background: rgba(255, 255, 255, .07); color: var(--texto); font: inherit; font-size: 1.05rem; }
 .busca input:focus { outline: 2px solid var(--acento); }
 .titulo-bloco { font-size: 1.6rem; margin-bottom: 1rem; }
-.destaques { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 3rem; }
+.destaques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 3rem; }
 .destaque-card { --c1: var(--acento); --c2: var(--acento-2); display: flex; align-items: center; gap: 1rem; padding: 1.4rem; border: 0; border-radius: 24px; cursor: pointer; text-align: left; color: #fff;
   background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 70%, #000), color-mix(in srgb, var(--c2) 55%, #000)); box-shadow: 0 20px 50px rgba(0, 0, 0, .35); transition: transform .25s; }
 .destaque-card:hover { transform: translateY(-4px) rotate(-.5deg); }
@@ -130,7 +130,7 @@ function obter(i) { aviso.value = `A loja ainda está em construção. Em breve 
 .chips button { border: 1px solid var(--borda); background: rgba(255, 255, 255, .04); padding: .55rem 1.1rem; border-radius: 99px; cursor: pointer; font-weight: 600; }
 .chips button[aria-selected="true"] { background: var(--acento-botao); color: var(--sobre-acento); border-color: transparent; }
 select { height: 2.6rem; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--borda); background: var(--cartao); color: var(--texto); font: inherit; }
-.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.1rem; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); gap: 1.1rem; }
 .card:focus-visible, .destaque-card:focus-visible, .chips button:focus-visible { outline: 3px solid var(--acento-2); outline-offset: 3px; }
 .card { border-radius: 24px; overflow: hidden; background: var(--cartao); border: 1px solid var(--borda); cursor: pointer; transition: transform .25s, box-shadow .25s; }
 .card:hover { transform: translateY(-5px); box-shadow: 0 24px 50px rgba(0, 0, 0, .35); }
@@ -152,7 +152,7 @@ select { height: 2.6rem; padding: 0 1rem; border-radius: 99px; border: 1px solid
 .rodape-card b { color: var(--texto); } .rodape-card b.gratis { color: #4ade80; }
 .vazio { text-align: center; padding: 3rem; }
 .vender { padding: 5rem 0; }
-.vender-caixa { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; align-items: center; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 34px;
+.vender-caixa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 34px;
   background: linear-gradient(120deg, color-mix(in srgb, var(--acento) 72%, #000), color-mix(in srgb, var(--acento-2) 58%, #000)); color: #fff; }
 .planejado { display: inline-block; margin-top: .5rem; padding: .2rem .6rem; border-radius: 99px; background: rgba(0, 0, 0, .2); font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
 .vender-caixa p { font-size: 1.1rem; opacity: .92; margin-top: .75rem; }
@@ -173,5 +173,5 @@ select { height: 2.6rem; padding: 0 1rem; border-radius: 99px; border: 1px solid
 .grade-leave-active { display: none; }
 .janela-enter-active, .janela-leave-active, .toast-enter-active, .toast-leave-active { transition: opacity .25s, transform .25s; }
 .janela-enter-from, .janela-leave-to { opacity: 0; } .toast-enter-from, .toast-leave-to { opacity: 0; transform: translate(-50%, 20px); }
-@media (max-width: 880px) { .destaques { grid-template-columns: 1fr; } .vender-caixa { grid-template-columns: 1fr; } }
+@media (max-width: 880px) { .destaques { grid-template-columns: minmax(0, 1fr); } .vender-caixa { grid-template-columns: minmax(0, 1fr); } }
 </style>

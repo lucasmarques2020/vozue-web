@@ -33,7 +33,7 @@ async function copiar(a) {
 </template>
 
 <style scoped>
-.det { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2rem; font-size: .92rem; color: var(--fraco); }
+.det { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.5rem 2rem; font-size: .92rem; color: var(--fraco); }
 h4 { margin-bottom: .5rem; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--texto); }
 ul, ol { padding-left: 1.15rem; display: grid; gap: .35rem; }
 .aviso { margin-top: .75rem; font-size: .86rem; }

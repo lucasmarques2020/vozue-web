@@ -10,7 +10,8 @@ const PERGUNTAS = [
   { p: 'As vozes de paródia imitam pessoas reais?', r: 'São só efeitos de áudio inspirados num jeito de falar: elas não clonam a voz de ninguém. Use com bom senso e não se passe por outra pessoa.' },
   { p: 'Funciona no celular?', r: 'Existe uma versão beta para Android. Por limitação do Android, ela não muda a sua voz dentro de outros apps (como WhatsApp ou Discord): você ouve no fone e grava áudios com efeito para compartilhar. Ainda não há versão para iPhone.' },
   { p: 'Por que o Windows mostra um aviso ao abrir?', r: 'O Vozuê ainda não tem assinatura digital, então o Windows avisa na primeira vez. Clique em "Mais informações" e depois em "Executar assim mesmo".' },
-  { p: 'Quais sistemas têm download?', r: `Hoje: ${listaNomes(SISTEMAS_COM_ARQUIVO)}. A versão para macOS está em desenvolvimento.` },
+  { p: 'Quais sistemas têm download?', r: `Hoje: ${listaNomes(SISTEMAS_COM_ARQUIVO)}.` + (SISTEMAS_COM_ARQUIVO.includes('macOS') ? '' : ' A versão para macOS está em desenvolvimento.') },
+  { p: 'Como abrir o Vozuê no Mac?', r: 'Como o app ainda não é assinado pela Apple, o macOS pede uma confirmação na primeira vez. Na pasta Aplicativos, clique com o botão direito no Vozuê e escolha "Abrir", e depois "Abrir" de novo. No macOS 15 ou mais novo, tente abrir uma vez e depois vá em Ajustes do Sistema > Privacidade e Segurança e clique em "Abrir Mesmo Assim". Se aparecer que o app "está danificado", rode no Terminal: xattr -cr /Applications/Vozue.app' },
 ]
 </script>
 
@@ -63,5 +64,5 @@ summary::after { content: '+'; flex: none; width: 1.8rem; height: 1.8rem; displa
 details[open] summary::after { transform: rotate(45deg); }
 summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 details p { padding: 0 1.25rem 1.15rem; color: #4a4566; }
-@media (max-width: 880px) { .grade { grid-template-columns: 1fr; gap: 2rem; } }
+@media (max-width: 880px) { .grade { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
 </style>

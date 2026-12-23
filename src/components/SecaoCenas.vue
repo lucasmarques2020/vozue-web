@@ -105,7 +105,7 @@ const perto = alvos.map((a) => usarPerto(a, '400px'))
 .nota { margin-top: 2.5rem; font-size: .82rem; text-align: center; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 880px) {
-  .cena, .cena.invertida { grid-template-columns: 1fr; gap: 1.25rem; }
+  .cena, .cena.invertida { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .cena.invertida .foto { order: 0; }
   .cartao-ui { position: static; transform: none; margin-top: .6rem; justify-items: start; }
 }

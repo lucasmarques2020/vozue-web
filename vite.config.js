@@ -39,12 +39,17 @@ function seo(siteUrl) {
 // Executáveis reais: lê a pasta builds/ (padrão ../../builds, ou BUILDS_DIR) e expõe em 'virtual:vozue-builds'
 // quais arquivos existem, com tamanho e SHA-256 (de SHA256SUMS.txt). No `npm run dev`, serve os arquivos em /downloads/.
 // Em produção, os botões usam VITE_DOWNLOAD_BASE + nome do arquivo (ex.: o endereço do GitHub Releases da versão).
+// Sem a pasta builds/ (ex.: no Netlify), usa a cópia src/config/builds-info.json, atualizada sempre que o site
+// roda ou compila na máquina que tem os executáveis. Assim tamanho e SHA-256 aparecem também no site publicado.
+const COPIA = path.resolve(process.cwd(), 'src/config/builds-info.json')
 function builds(dir) {
   const ID = 'virtual:vozue-builds', RID = '\0' + ID
   let caminhos = {}
   function varrer() {
     const out = {}; caminhos = {}
-    if (!fs.existsSync(dir)) return out
+    if (!fs.existsSync(dir)) {
+      try { return JSON.parse(fs.readFileSync(COPIA, 'utf8')) } catch { return out }
+    }
     const somas = {}
     try {
       for (const l of fs.readFileSync(path.join(dir, 'SHA256SUMS.txt'), 'utf8').split('\n')) {
@@ -58,6 +63,8 @@ function builds(dir) {
         caminhos[f] = c; out[f] = { bytes: st.size, sha256: somas[f] || '' }
       }
     }
+    const json = JSON.stringify(out, null, 2) + '\n'
+    try { if (!fs.existsSync(COPIA) || fs.readFileSync(COPIA, 'utf8') !== json) fs.writeFileSync(COPIA, json) } catch { /* só leitura */ }
     return out
   }
   return {

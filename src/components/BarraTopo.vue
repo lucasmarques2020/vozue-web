@@ -72,7 +72,7 @@ const links = [['#vozes', 'Vozes'], ['#em-acao', 'O app'], ['#soundboard', 'Soun
 .topo { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, backdrop-filter .3s, box-shadow .3s; }
 .topo.rolou { background: rgba(15, 12, 31, .72); backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 1px 0 var(--borda); }
 .barra { display: flex; align-items: center; gap: 2rem; height: 4.5rem; }
-.marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; font: 800 1.45rem var(--fonte-titulo); }
+.marca { display: flex; align-items: center; gap: .6rem; min-width: 0; text-decoration: none; font: 800 1.45rem var(--fonte-titulo); }
 .marca .logo { width: 34px; height: 34px; border-radius: 10px; transition: transform .4s; }
 .marca:hover .logo { transform: rotate(-12deg) scale(1.08); }
 .links { display: flex; gap: 1.4rem; margin-left: auto; }
@@ -85,7 +85,7 @@ const links = [['#vozes', 'Vozes'], ['#em-acao', 'O app'], ['#soundboard', 'Soun
 .links a.ativo { opacity: 1; color: #fff; }
 .links a.ativo::after { transform: scaleX(1); background: var(--acento); height: 3px; border-radius: 2px; }
 .hamburguer { display: none; flex: none; background: none; border: 0; width: 2.75rem; height: 2.75rem; border-radius: 10px; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.hamburguer:hover { background: rgba(255, 255, 255, .08); }
+@media (hover: hover) { .hamburguer:hover { background: rgba(255, 255, 255, .08); } }
 /* ícone fino: 3 traços de 20 px que viram um X quando o menu abre */
 .hamburguer span { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .2s; }
 .hamburguer[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -104,5 +104,8 @@ const links = [['#vozes', 'Vozes'], ['#em-acao', 'O app'], ['#soundboard', 'Soun
   .hamburguer { display: flex; }
 }
 .txt-curto { display: none; }
-@media (max-width: 480px) { .botao .txt { display: none; } .botao .txt-curto { display: inline; } .botao { padding: 0 1rem; } }
+@media (max-width: 480px) { .botao .txt { display: none; } .botao .txt-curto { display: inline; } .botao { padding: 0 1rem; min-height: 2.6rem; } }
+/* tela muito estreita (ou fonte grande): logo menor e menos espaço, para tudo caber numa linha */
+@media (max-width: 400px) { .barra { gap: .5rem; } .marca { font-size: 1.2rem; gap: .45rem; } .marca .logo { width: 30px; height: 30px; } .botao { padding: 0 .8rem; } }
+@media (max-width: 340px) { .marca span { display: none; } }
 </style>

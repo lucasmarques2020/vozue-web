@@ -2,15 +2,15 @@
 // Lista de arquivos de um sistema (links reais: veja config/links.js). Usada no menu de cada plataforma e na janela de download.
 import Icone from './Icone.vue'
 import { STATUS } from '../config/produto.js'
-import { linkDe, tamanhoDe } from '../config/links.js'
+import { linkDe, tamanhoDe, arquivosDe, statusDe } from '../config/links.js'
 defineProps({ s: Object })
 </script>
 
 <template>
   <div class="lista-arq">
-    <p class="cab"><b>{{ s.nome }}</b><span>{{ s.resumo }}</span><em v-if="s.status !== 'pronto'" :title="STATUS[s.status].dica">{{ STATUS[s.status].rotulo }}</em></p>
-    <ul v-if="s.arquivos.length">
-      <li v-for="a in s.arquivos" :key="a.arquivo">
+    <p class="cab"><b>{{ s.nome }}</b><span>{{ s.resumo }}</span><em v-if="statusDe(s) !== 'pronto'" :title="STATUS[statusDe(s)].dica">{{ STATUS[statusDe(s)].rotulo }}</em></p>
+    <ul v-if="arquivosDe(s).length">
+      <li v-for="a in arquivosDe(s)" :key="a.arquivo">
         <a v-if="linkDe(a)" class="arq" :href="linkDe(a)" :download="a.arquivo" rel="noopener">
           <span class="txt"><b>{{ a.nome }}</b><small>{{ a.formato }} · {{ tamanhoDe(a) }} · {{ a.arquitetura }}</small></span>
           <span class="acao"><Icone nome="baixar" />Baixar</span>

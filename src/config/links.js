@@ -5,9 +5,11 @@ import builds from 'virtual:vozue-builds'
 const BASE = import.meta.env.VITE_DOWNLOAD_BASE || (import.meta.env.DEV ? '/downloads/' : '')
 export const infoArquivo = (a) => builds[a.arquivo] || null
 // Link de compartilhar do Google Drive (…/file/d/<ID>/view ou …open?id=<ID>) vira link de download direto.
+// Usa o mesmo endereço do botão "Baixar mesmo assim" do Drive (confirm=t), para pular a tela
+// "não foi possível verificar vírus" que o Drive mostra em todo executável.
 export function linkDireto(url) {
   const m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]{20,})/)
-  return m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : url
+  return m ? `https://drive.usercontent.google.com/download?id=${m[1]}&export=download&confirm=t` : url
 }
 export function linkDe(a) {
   if (a.url) return linkDireto(a.url)
@@ -20,3 +22,9 @@ export function tamanhoDe(a) {
   return mb >= 1 ? mb.toLocaleString('pt-BR', { maximumFractionDigits: mb >= 100 ? 0 : 1 }) + ' MB' : Math.round(b.bytes / 1024) + ' KB'
 }
 export const shaDe = (a) => infoArquivo(a)?.sha256 || ''
+
+// Arquivos que aparecem no site: os "soQuandoExistir" (ex.: .dmg do Mac) só quando há link (url ou arquivo em builds/).
+export const visivel = (a) => !a.soQuandoExistir || !!linkDe(a)
+export const arquivosDe = (s) => s.arquivos.filter(visivel)
+// "Em desenvolvimento" vira "Beta" assim que existir um arquivo para baixar.
+export const statusDe = (s) => (s.status === 'dev' && arquivosDe(s).length ? 'beta' : s.status)

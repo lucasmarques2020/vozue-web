@@ -61,12 +61,12 @@ function corLivre(e, campo) { tema.id = 'livre'; tema[campo] = e.target.value }
 .grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4rem; align-items: center; }
 .controles { display: grid; gap: 1.3rem; }
 .controles > p { font-size: 1.12rem; }
-.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: .6rem; }
 .preset { display: flex; align-items: center; gap: .65rem; padding: .7rem .85rem; border-radius: 16px; border: 2px solid var(--borda); background: rgba(255, 255, 255, .04); cursor: pointer; font-weight: 600; transition: border-color .2s, transform .2s; }
 .preset:hover { transform: translateY(-2px); }
 .preset[aria-checked="true"] { border-color: var(--acento); background: rgba(var(--acento-rgb), .1); }
 .amostra { width: 1.6rem; height: 1.6rem; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .3); }
-.cores { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.cores { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
 .cor { display: flex; align-items: center; gap: .75rem; padding: .7rem .85rem; border-radius: 16px; background: rgba(255, 255, 255, .04); border: 1px solid var(--borda); cursor: pointer; }
 .cor input { width: 2.6rem; height: 2.6rem; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 12px; }
 .cor input::-webkit-color-swatch-wrapper { padding: 0; } .cor input::-webkit-color-swatch { border: none; border-radius: 12px; }
@@ -89,7 +89,7 @@ function corLivre(e, campo) { tema.id = 'livre'; tema[campo] = e.target.value }
 .p-logo { display: flex; align-items: center; gap: .5rem; font: 800 1.15rem var(--fonte-titulo); } .p-logo .logo { width: 26px; }
 .p-pilula { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; font-weight: 600; padding: .3rem .75rem; border-radius: 99px; background: var(--pc); }
 .p-pilula i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
-.p-corpo { display: grid; grid-template-columns: 8.5rem 1fr; }
+.p-corpo { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); }
 .p-lateral { display: grid; align-content: start; gap: .3rem; padding: 1rem .75rem; border-right: 1px solid rgba(127, 127, 160, .2); font-size: .9rem; color: var(--pm); font-weight: 600; }
 .p-lateral span { padding: .55rem .75rem; border-radius: 12px; }
 .p-lateral .ativo { background: var(--acento-botao); color: var(--sobre-acento); transition: background .4s; }
@@ -114,5 +114,5 @@ function corLivre(e, campo) { tema.id = 'livre'; tema[campo] = e.target.value }
 .selo-cor span { width: 1rem; height: 1rem; border-radius: 50%; }
 @keyframes pop { from { transform: scale(.6); opacity: 0 } }
 @media (max-width: 1100px) { .duda { display: none; } }
-@media (max-width: 880px) { .grade { grid-template-columns: 1fr; gap: 3rem; } .p-corpo { grid-template-columns: 1fr; } .p-lateral { display: none; } .cores { grid-template-columns: 1fr; } }
+@media (max-width: 880px) { .grade { grid-template-columns: minmax(0, 1fr); gap: 3rem; } .p-corpo { grid-template-columns: minmax(0, 1fr); } .p-lateral { display: none; } .cores { grid-template-columns: minmax(0, 1fr); } }
 </style>

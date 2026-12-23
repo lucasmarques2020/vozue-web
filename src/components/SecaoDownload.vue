@@ -7,7 +7,7 @@ import Icone from './Icone.vue'
 import ListaArquivos from './ListaArquivos.vue'
 import DetalhesSistema from './DetalhesSistema.vue'
 import { SISTEMAS, VERSAO, DATA_VERSAO, NOVIDADES } from '../config/produto.js'
-import { linkDe, tamanhoDe } from '../config/links.js'
+import { linkDe, tamanhoDe, arquivosDe } from '../config/links.js'
 const props = defineProps({ sistema: String })
 const ids = computed(() => {
   const todos = Object.keys(SISTEMAS)
@@ -15,7 +15,7 @@ const ids = computed(() => {
 })
 const data = new Date(DATA_VERSAO + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
 const sugerido = computed(() => {
-  const s = SISTEMAS[props.sistema]; const a = s?.arquivos.find((x) => x.principal)
+  const s = SISTEMAS[props.sistema]; const a = s && (arquivosDe(s).find((x) => x.principal) || arquivosDe(s)[0])
   return s && a ? { s, a } : null
 })
 

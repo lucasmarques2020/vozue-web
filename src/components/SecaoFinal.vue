@@ -24,7 +24,7 @@ const emit = defineEmits(['baixar'])
 
 <style scoped>
 .final { background: var(--fundo); }
-.caixa { position: relative; display: grid; grid-template-columns: 12rem 1fr; gap: 3rem; align-items: center; padding: clamp(2rem, 5vw, 4rem); border-radius: 36px; overflow: hidden;
+.caixa { position: relative; display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 3rem; align-items: center; padding: clamp(2rem, 5vw, 4rem); border-radius: 36px; overflow: hidden;
   background: linear-gradient(120deg, color-mix(in srgb, var(--acento) 72%, #000), color-mix(in srgb, var(--acento-2) 58%, #000)); color: #fff; box-shadow: 0 30px 80px rgba(var(--acento-rgb), .25); }
 .caixa::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 80% at 100% 0%, rgba(255, 255, 255, .25), transparent 60%); pointer-events: none; }
 .mascote { filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .3)); }
@@ -33,5 +33,5 @@ const emit = defineEmits(['baixar'])
 .destaque-claro { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em; }
 .acoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .5rem; }
 .acoes .secundario { background: rgba(0, 0, 0, .18); color: inherit; }
-@media (max-width: 760px) { .caixa { grid-template-columns: 1fr; text-align: center; justify-items: center; } .mascote { width: 10rem; } .acoes { justify-content: center; } }
+@media (max-width: 760px) { .caixa { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; } .mascote { width: 10rem; } .acoes { justify-content: center; } }
 </style>

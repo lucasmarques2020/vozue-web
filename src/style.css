@@ -39,7 +39,9 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 .botao.secundario:hover { background: rgba(255, 255, 255, .16); }
 .botao.claro { background: #fff; color: var(--texto-claro); }
 .botao.pequeno { height: 2.6rem; padding: 0 1.2rem; font-size: .95rem; }
-.botao svg { width: 1.3em; height: 1.3em; }
+.botao svg { width: 1.3em; height: 1.3em; flex: none; }
+/* telas estreitas ou fonte do sistema grande: o texto do botão pode quebrar em vez de vazar da tela */
+@media (max-width: 480px) { .botao { white-space: normal; height: auto; min-height: 3.25rem; padding-block: .55rem; text-align: center; line-height: 1.2; } }
 
 /* seções */
 /* escala de espaçamento: seções com respiro proporcional ao conteúdo (antes chegava a 9rem em cima e embaixo) */
