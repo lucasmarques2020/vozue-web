@@ -1,0 +1,81 @@
+:root {
+  --acento: #ff5a3c; --acento-2: #14b8a6; --acento-rgb: 255, 90, 60; --acento-2-rgb: 20, 184, 166; --acento-botao: #d23f26; --sobre-acento: #fff;
+  --fundo: #0f0c1f; --fundo-2: #171330; --cartao: #1f1a3d; --borda: rgba(255, 255, 255, .1);
+  --texto: #f5f3ff; --fraco: #b8b2d9; --claro: #fbf8f4; --texto-claro: #1b1838;
+  --raio: 22px; --rolagem: 0;
+  /* largura do conteúdo: aproveita monitores grandes sem colar nas bordas */
+  --largura: 1360px; --conteudo: min(var(--largura), 100% - clamp(2rem, 5vw, 4rem));
+  --fonte-titulo: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html { scroll-padding-top: 4.75rem; }
+body { background: var(--fundo); color: var(--texto); font: 400 1rem/1.6 var(--fonte); -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .6s; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.05; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.6rem, 6.5vw, 5.4rem); font-weight: 800; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+.container { width: var(--conteudo); margin-inline: auto; }
+.destaque { background: linear-gradient(100deg, var(--acento), var(--acento-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sobretitulo { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--acento); }
+
+/* botões */
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; height: 3.5rem; padding: 0 1.75rem; border-radius: 999px; border: 0;
+  font-weight: 700; font-size: 1.05rem; text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap; }
+.botao:hover { transform: translateY(-2px); }
+.botao:active { transform: translateY(0) scale(.98); }
+.botao:focus-visible { outline: 3px solid var(--acento-2); outline-offset: 3px; }
+/* foco visível em tudo o que é interativo (teclado) */
+:where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid var(--acento-2); outline-offset: 3px; }
+.secao.clara :where(a, button, input, select, summary):focus-visible { outline-color: color-mix(in srgb, var(--acento) 75%, #000); }
+.botao.primario { background: var(--acento-botao); color: var(--sobre-acento); box-shadow: 0 10px 30px rgba(var(--acento-rgb), .4); }
+.botao.primario:hover { box-shadow: 0 14px 40px rgba(var(--acento-rgb), .55); }
+.botao.secundario { background: rgba(255, 255, 255, .1); color: var(--texto); backdrop-filter: blur(8px); }
+.botao.secundario:hover { background: rgba(255, 255, 255, .16); }
+.botao.claro { background: #fff; color: var(--texto-claro); }
+.botao.pequeno { height: 2.6rem; padding: 0 1.2rem; font-size: .95rem; }
+.botao svg { width: 1.3em; height: 1.3em; }
+
+/* seções */
+/* escala de espaçamento: seções com respiro proporcional ao conteúdo (antes chegava a 9rem em cima e embaixo) */
+.secao { position: relative; padding: clamp(3.5rem, 7vw, 5.75rem) 0; }
+.secao.clara { background: var(--claro); color: var(--texto-claro); color-scheme: light; }
+.secao.clara .fraco { color: #534e6e; }
+/* em fundo claro, destaque e sobretítulo ficam mais escuros para manter o contraste (WCAG AA) */
+.secao.clara .sobretitulo { color: color-mix(in srgb, var(--acento) 70%, #000); }
+.secao.clara .destaque { background-image: linear-gradient(100deg, color-mix(in srgb, var(--acento) 80%, #000), color-mix(in srgb, var(--acento-2) 62%, #000)); }
+.fraco { color: var(--fraco); }
+.cabecalho-secao { max-width: 46rem; margin-bottom: clamp(1.75rem, 4vw, 2.5rem); display: grid; gap: .9rem; }
+.cabecalho-secao.centro { margin-inline: auto; text-align: center; justify-items: center; }
+.cabecalho-secao p { font-size: 1.15rem; }
+
+/* entrada ao rolar (v-revelar) */
+.revelar { opacity: 0; transform: translateY(40px) scale(.98); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+.revelar.visivel { opacity: 1; transform: none; }
+
+/* paralaxe: cada camada anda numa velocidade (--v) conforme o seu bloco atravessa a tela
+   (--desloc = distância do bloco até o meio da tela, calculada no App.vue) */
+.paralaxe { transform: translate3d(0, calc(var(--desloc, 0) * var(--v, .2) * 1px), 0); will-change: transform; }
+
+/* barra de progresso de leitura (rolagem dirigida por CSS, quando o navegador suporta) */
+.progresso-rolagem { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: linear-gradient(90deg, var(--acento), var(--acento-2)); transform-origin: 0 50%; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .progresso-rolagem { animation: progresso linear both; animation-timeline: scroll(root); }
+  @keyframes progresso { to { transform: scaleX(1) } }
+  /* elementos que crescem enquanto atravessam a tela */
+  .cresce-ao-rolar { animation: cresce linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  @keyframes cresce { from { transform: scale(.86) translateY(60px); opacity: .3 } to { transform: none; opacity: 1 } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .revelar { opacity: 1; transform: none; transition: none; }
+  .paralaxe { transform: none !important; }
+  .cresce-ao-rolar, .progresso-rolagem { animation: none !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

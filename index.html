@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vozuê · Modificador de voz em tempo real para Discord, jogos e lives</title>
+    <meta name="description" content="Mude sua voz ao vivo para velho, robô, gigante e muitas outras no Discord, nos jogos e nas lives. Com soundboard, gravação e temas. Para %SISTEMAS%." />
+    <meta name="theme-color" content="#0f0c1f" />
+    <!--com-url--><link rel="canonical" href="%SITE_URL%/" /><!--/com-url-->
+
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- compartilhamento (Open Graph e Twitter/X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Vozuê" />
+    <meta property="og:title" content="Vozuê · Mude sua voz. Arranque risadas." />
+    <meta property="og:description" content="Modificador de voz em tempo real para Discord, jogos e lives. Para %SISTEMAS%." />
+    <meta property="og:image" content="%SITE_URL%/og-vozue.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo do Vozuê, o título Mude sua voz. Arranque risadas. e duas personas sorrindo" />
+    <!--com-url--><meta property="og:url" content="%SITE_URL%/" /><!--/com-url-->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vozuê · Mude sua voz. Arranque risadas." />
+    <meta name="twitter:description" content="Modificador de voz em tempo real para Discord, jogos e lives." />
+    <meta name="twitter:image" content="%SITE_URL%/og-vozue.jpg" />
+
+    <!-- dados estruturados: só fatos verificáveis (sem notas nem avaliações) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Vozuê",
+        "description": "Modificador de voz em tempo real com soundboard, gravação e temas.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "%SO_JSONLD%",
+        "softwareVersion": "%VERSAO%",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "image": "%SITE_URL%/og-vozue.jpg"
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/cenas/grupo-640.webp 640w, /cenas/grupo-960.webp 960w, /cenas/grupo-1440.webp 1440w" imagesizes="(max-width: 999px) 100vw, 58vw" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- conteúdo básico para quem está sem JavaScript e para buscadores; o Vue substitui ao carregar -->
+      <main style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;color:#f5f3ff;background:#0f0c1f">
+        <h1>Vozuê: mude sua voz. Arranque risadas.</h1>
+        <p>Modificador de voz em tempo real para Discord, jogos e lives, com vozes divertidas, soundboard, gravação e temas. Para %SISTEMAS%.</p>
+      </main>
+    </div>
+    <noscript><p style="text-align:center;color:#b8b2d9;font-family:system-ui,sans-serif">Ative o JavaScript para ouvir as vozes e ver os downloads.</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
